@@ -1,0 +1,8 @@
+{
+  "name": "hungrito",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "python3 scripts/fetch_photos.py && rm -rf dist && mkdir dist && cp -r index.html places.js osm.js logo.png photos photos.js dist/"
+  }
+}
