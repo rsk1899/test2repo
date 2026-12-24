@@ -2,85 +2,125 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Localy: eat where locals eat</title>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hungrito</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&display=swap" rel="stylesheet">
 <style>
-:root{--blue:#17336b;--yellow:#ffc928;--paper:#fff;--ink:#14213d;--muted:#566079}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:500 16px/1.5 "Baloo 2",system-ui,sans-serif}
-header{background:var(--blue);color:#fff;padding:24px 20px;border-bottom:10px solid var(--yellow)}
-.wrap{max-width:760px;margin:auto}
-h1{font-weight:800;font-size:clamp(32px,8vw,54px);line-height:1.1;margin:0 0 16px}
-input,select,button{font:inherit;border-radius:6px;padding:10px 14px}
-.search{display:flex;gap:8px;flex-wrap:wrap}
-.search input{flex:1 1 220px;border:0}
-select{border:0}
-main{padding:16px 20px 48px}
-button{border:2px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer}
-button[aria-pressed=true]{background:var(--blue);color:#fff}
-.filters{display:flex;gap:8px;flex-wrap:wrap}
-ul{list-style:none;padding:0}
-li{padding:16px 0;border-bottom:2px solid #dde2ee}
-h2{margin:0;font-size:23px;line-height:1.25}
-p{margin:2px 0}
-.muted{color:var(--muted);font-size:14px}
-a{color:var(--blue);margin-right:16px}
-:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+:root{--lime:#d9f526;--navy:#0d1440;--pink:#ff4f81;--bg:#f4f5fb}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--navy);font:500 15px/1.45 "Bricolage Grotesque",system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+.wrap{max-width:720px;margin:auto;padding:0 16px}
+header{background:var(--navy);color:#fff;padding:calc(env(safe-area-inset-top) + 16px) 0 44px;border-radius:0 0 34px 34px}
+.brand{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:800}
+.brand img{width:44px;height:44px;border-radius:14px}
+h1{font-size:clamp(40px,11vw,68px);line-height:1;letter-spacing:-1.5px;margin:22px 0 18px}
+h1 span{display:block;color:var(--lime)}
+select,input,button{font:inherit;border:0;border-radius:99px;padding:12px 18px;color:var(--navy)}
+select,input{background:#fff;width:100%;margin-top:8px}
+button{background:#fff;font-weight:800;cursor:pointer}
+#surprise{background:var(--lime);margin:-24px 0 16px;width:100%;box-shadow:0 10px 24px #0d144033;font-size:17px}
+#filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
+#filters button{white-space:nowrap}
+#filters button[aria-pressed=true]{background:var(--pink);color:#fff}
+#count{font-weight:800;font-size:20px;margin:12px 0}
+#list{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+article{background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 8px 24px #0d14401a}
+.pic{height:170px;display:grid;place-items:center;font-size:72px;background:var(--lime) center/cover;position:relative}
+.pic button{position:absolute;right:12px;top:12px;width:44px;height:44px;padding:0;font-size:22px;color:var(--pink)}
+.body{padding:16px}
+h2{font-size:22px;line-height:1.15}
+.tag{display:inline-block;background:var(--bg);border-radius:99px;padding:3px 10px;margin:8px 6px 0 0;font-size:13px}
+.actions{display:flex;gap:16px;align-items:center;margin-top:14px}
+.actions a{color:var(--navy);font-weight:800}
+.actions a:first-child{background:var(--navy);color:#fff;padding:10px 18px;border-radius:99px;text-decoration:none}
+footer{font-size:12px;color:#555c7d;padding:28px 0}
+footer a{color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <h1>Eat where locals eat</h1>
-  <div class="search">
-    <select id="city" aria-label="City"></select>
-    <input id="q" type="search" placeholder="Dish, place or area, e.g. misal" aria-label="Search">
-  </div>
+<div class="brand"><img src="logo.png" alt="">hungrito</div>
+<h1>Secret places.<span>Epic flavours.</span></h1>
+<select id="city" aria-label="City"></select>
+<input id="q" type="search" placeholder="Craving misal, biryani, coffee?" aria-label="Search">
 </div></header>
 <main class="wrap">
-  <div class="filters" id="filters"></div>
-  <p class="muted">Places come from web guides and © OpenStreetMap contributors. We have not yet confirmed them with locals, so check they are open before you go.</p>
-  <p id="count" aria-live="polite"></p>
-  <ul id="list"></ul>
+<button id="surprise">🎲 Surprise me</button>
+<div id="filters"></div>
+<p id="count" aria-live="polite"></p>
+<div id="list"></div>
+<footer>
+<p>Listings come from web guides and © OpenStreetMap contributors and are not yet confirmed by locals. Check before you go. Photos show the type of food, not the listed place.</p>
+<div id="credits"></div>
+</footer>
 </main>
 <script src="places.js"></script>
 <script src="osm.js"></script>
+<script src="photos.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const el = (tag, text, cls) => Object.assign(document.createElement(tag), {textContent: text || "", className: cls || ""});
-const uniq = key => [...new Set(PLACES.map(p => p[key]))];
 if (typeof OSM_PLACES !== "undefined") PLACES.push(...OSM_PLACES);
-let category = "All";
-
+const photos = typeof PHOTOS !== "undefined" ? PHOTOS : {};
 const CITIES = ["Mumbai", "Delhi", "Bengaluru", "Hyderabad", "Ahmedabad", "Chennai", "Kolkata", "Surat", "Pune", "Jaipur", "Lucknow", "Kanpur", "Nagpur", "Indore", "Thane", "Bhopal", "Visakhapatnam", "Pimpri-Chinchwad", "Patna", "Vadodara", "Ghaziabad", "Ludhiana", "Agra", "Nashik", "Faridabad", "Meerut", "Rajkot", "Varanasi", "Srinagar", "Aurangabad", "Dhanbad", "Amritsar", "Navi Mumbai", "Prayagraj", "Ranchi", "Howrah", "Coimbatore", "Jabalpur", "Gwalior", "Vijayawada", "Jodhpur", "Madurai", "Raipur", "Kota", "Guwahati", "Chandigarh", "Solapur", "Hubli", "Tiruchirappalli", "Bareilly", "Mysuru", "Tiruppur", "Gurugram", "Aligarh", "Jalandhar", "Bhubaneswar", "Salem", "Warangal", "Guntur", "Saharanpur", "Gorakhpur", "Bikaner", "Amravati", "Noida", "Jamshedpur", "Bhilai", "Cuttack", "Kochi", "Nellore", "Bhavnagar", "Dehradun", "Durgapur", "Asansol", "Rourkela", "Nanded", "Kolhapur", "Ajmer", "Akola", "Gulbarga", "Jamnagar", "Ujjain", "Siliguri", "Jhansi", "Jammu", "Mangaluru", "Erode", "Belagavi", "Tirunelveli", "Gaya", "Jalgaon", "Udaipur", "Thiruvananthapuram", "Kozhikode", "Thrissur", "Puducherry", "Shimla", "Manali", "Rishikesh", "Haridwar", "Panaji", "Margao", "Darjeeling", "Gangtok", "Shillong", "Ooty", "Pushkar", "Jaisalmer", "Hampi", "Alappuzha", "Ratnagiri", "Satara", "Sangli"];
-[...new Set([...uniq("city"), ...CITIES])].forEach(c => $("city").add(new Option(c)));
-["All", ...uniq("category")].forEach(c => {
+const KINDS = [["misal",/misal/,"🌶️"],["vadapav",/vada/,"🍔"],["biryani",/biryani/,"🍛"],["cafe",/cafe|coffee|chai/,"☕"],["dessert",/dessert|lassi|rabri|ice|bakery|sweet/,"🍨"],["street",/street|fast|kachori/,"🥟"],["meal",/./,"🍽️"]];
+let category = "All", saved = [];
+try { saved = JSON.parse(localStorage.getItem("saved")) || []; } catch {}
+
+[...new Set([...PLACES.map(p => p.city), ...CITIES])].forEach(c => $("city").add(new Option("📍 " + c, c)));
+["All", "❤ Saved", ...new Set(PLACES.map(p => p.category))].forEach(c => {
   const b = el("button", c);
   b.onclick = () => { category = c; render(); };
   $("filters").append(b);
 });
 
-function link(text, href) {
-  return Object.assign(el("a", text), {href, target: "_blank", rel: "noopener"});
+const key = p => p.city + "|" + p.name;
+const link = (text, href) => Object.assign(el("a", text), {href, target: "_blank", rel: "noopener"});
+
+function card(p) {
+  const text = `${p.speciality} ${p.name} ${p.category}`.toLowerCase();
+  const [kind, , emoji] = KINDS.find(k => k[1].test(text));
+  const art = el("article"), pic = el("div", "", "pic"), body = el("div", "", "body");
+  if (photos[kind]) pic.style.backgroundImage = `url("${photos[kind].file}")`;
+  else pic.textContent = emoji;
+  const heart = el("button", saved.includes(key(p)) ? "♥" : "♡");
+  heart.setAttribute("aria-label", "Save " + p.name);
+  heart.onclick = () => {
+    saved = saved.includes(key(p)) ? saved.filter(k => k !== key(p)) : [...saved, key(p)];
+    try { localStorage.setItem("saved", JSON.stringify(saved)); } catch {}
+    render();
+  };
+  pic.append(heart);
+  body.append(el("h2", p.name));
+  [p.speciality, p.area, p.category, p.status === "verified" ? "✅ Verified by locals" : "Not yet verified"]
+    .filter(Boolean).forEach(t => body.append(el("span", t, "tag")));
+  const actions = el("div", "", "actions");
+  actions.append(link("Take me there", "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent([p.name, p.area, p.city].filter(Boolean).join(", "))), link("Source", p.source));
+  body.append(actions);
+  art.append(pic, body);
+  return art;
 }
 
-function render() {
+function matches() {
   const q = $("q").value.trim().toLowerCase();
-  const found = PLACES.filter(p => p.city === $("city").value &&
-    (category === "All" || p.category === category) &&
+  return PLACES.filter(p => p.city === $("city").value &&
+    (category === "All" || (category === "❤ Saved" ? saved.includes(key(p)) : p.category === category)) &&
     `${p.name} ${p.area} ${p.speciality}`.toLowerCase().includes(q));
-  [...$("filters").children].forEach(b => b.setAttribute("aria-pressed", b.textContent === category));
-  $("count").textContent = found.length ? `${found.length} places in ${$("city").value}` : PLACES.some(p => p.city === $("city").value) ? "No matches. Try another dish or choose All." : "No places downloaded for this city yet.";
-  $("list").replaceChildren(...found.map(p => {
-    const li = el("li");
-    const map = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent([p.name, p.area, p.city].filter(Boolean).join(", "));
-    li.append(el("h2", p.name), el("p", p.speciality),
-      el("p", `${p.category}, ${p.area || "area to be confirmed"}. ${p.status === "verified" ? "Verified by locals" : "Not yet verified"}`, "muted"),
-      link("Find on map", map), link("Source", p.source));
-    return li;
-  }));
 }
-$("city").onchange = $("q").oninput = render;
+
+function render(list = matches()) {
+  [...$("filters").children].forEach(b => b.setAttribute("aria-pressed", b.textContent === category));
+  $("count").textContent = list.length ? `${list.length} spot${list.length > 1 ? "s" : ""} in ${$("city").value}` : "Nothing here yet. Try another city or filter.";
+  $("list").replaceChildren(...list.map(card));
+}
+
+Object.values(photos).forEach(c => $("credits").append(link(`Photo: ${c.author}, ${c.license}`, c.page), " "));
+$("city").onchange = $("q").oninput = () => render();
+$("surprise").onclick = () => {
+  const list = matches();
+  if (list.length) render([list[Math.floor(Math.random() * list.length)]]);
+};
 render();
 </script>
 </body>
