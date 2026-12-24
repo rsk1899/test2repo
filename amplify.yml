@@ -1,0 +1,12 @@
+version: 1
+frontend:
+  phases:
+    build:
+      commands:
+        - python3 scripts/fetch_photos.py
+        - mkdir dist
+        - cp -r index.html places.js osm.js logo.png photos photos.js dist/
+  artifacts:
+    baseDirectory: dist
+    files:
+      - '**/*'
