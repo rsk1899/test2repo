@@ -52,7 +52,8 @@ const uniq = key => [...new Set(PLACES.map(p => p[key]))];
 if (typeof OSM_PLACES !== "undefined") PLACES.push(...OSM_PLACES);
 let category = "All";
 
-uniq("city").forEach(c => $("city").add(new Option(c)));
+const CITIES = ["Mumbai", "Delhi", "Bengaluru", "Hyderabad", "Ahmedabad", "Chennai", "Kolkata", "Surat", "Pune", "Jaipur", "Lucknow", "Kanpur", "Nagpur", "Indore", "Thane", "Bhopal", "Visakhapatnam", "Pimpri-Chinchwad", "Patna", "Vadodara", "Ghaziabad", "Ludhiana", "Agra", "Nashik", "Faridabad", "Meerut", "Rajkot", "Varanasi", "Srinagar", "Aurangabad", "Dhanbad", "Amritsar", "Navi Mumbai", "Prayagraj", "Ranchi", "Howrah", "Coimbatore", "Jabalpur", "Gwalior", "Vijayawada", "Jodhpur", "Madurai", "Raipur", "Kota", "Guwahati", "Chandigarh", "Solapur", "Hubli", "Tiruchirappalli", "Bareilly", "Mysuru", "Tiruppur", "Gurugram", "Aligarh", "Jalandhar", "Bhubaneswar", "Salem", "Warangal", "Guntur", "Saharanpur", "Gorakhpur", "Bikaner", "Amravati", "Noida", "Jamshedpur", "Bhilai", "Cuttack", "Kochi", "Nellore", "Bhavnagar", "Dehradun", "Durgapur", "Asansol", "Rourkela", "Nanded", "Kolhapur", "Ajmer", "Akola", "Gulbarga", "Jamnagar", "Ujjain", "Siliguri", "Jhansi", "Jammu", "Mangaluru", "Erode", "Belagavi", "Tirunelveli", "Gaya", "Jalgaon", "Udaipur", "Thiruvananthapuram", "Kozhikode", "Thrissur", "Puducherry", "Shimla", "Manali", "Rishikesh", "Haridwar", "Panaji", "Margao", "Darjeeling", "Gangtok", "Shillong", "Ooty", "Pushkar", "Jaisalmer", "Hampi", "Alappuzha", "Ratnagiri", "Satara", "Sangli"];
+[...new Set([...uniq("city"), ...CITIES])].forEach(c => $("city").add(new Option(c)));
 ["All", ...uniq("category")].forEach(c => {
   const b = el("button", c);
   b.onclick = () => { category = c; render(); };
@@ -69,7 +70,7 @@ function render() {
     (category === "All" || p.category === category) &&
     `${p.name} ${p.area} ${p.speciality}`.toLowerCase().includes(q));
   [...$("filters").children].forEach(b => b.setAttribute("aria-pressed", b.textContent === category));
-  $("count").textContent = found.length ? `${found.length} places in ${$("city").value}` : "No matches. Try another dish or choose All.";
+  $("count").textContent = found.length ? `${found.length} places in ${$("city").value}` : PLACES.some(p => p.city === $("city").value) ? "No matches. Try another dish or choose All." : "No places downloaded for this city yet.";
   $("list").replaceChildren(...found.map(p => {
     const li = el("li");
     const map = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent([p.name, p.area, p.city].filter(Boolean).join(", "));
