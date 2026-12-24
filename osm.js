@@ -1,0 +1,1 @@
+const OSM_PLACES = [];
