@@ -80,7 +80,7 @@ const counts = {};
 PLACES.forEach(p => counts[p.city] = (counts[p.city] || 0) + 1);
 const available = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
 const allCities = [...new Set([...available, ...CITIES])];
-let city = counts.Pune ? "Pune" : available[0], category = "All", saved = [];
+let city = counts.Pune ? "Pune" : available[0], category = "All", saved = [], userPos = null;
 try { saved = JSON.parse(localStorage.getItem("saved")) || []; } catch {}
 
 const key = p => p.city + "|" + p.name;
@@ -101,6 +101,12 @@ function art(p) {
   return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
 }
 
+// straight-line km from the user; Infinity when the location or the place's coordinates are unknown
+function distance(p) {
+  const lat = parseFloat(p.lat), lon = parseFloat(p.lon ?? p.lng);
+  return userPos && !isNaN(lat) && !isNaN(lon) ? km(...userPos, lat, lon) : Infinity;
+}
+
 function card(p) {
   const card = el("article"), pic = el("div", "", "pic"), body = el("div", "", "body");
   const img = Object.assign(el("img"), {src: art(p), alt: "Illustration for " + p.name, loading: "lazy"});
@@ -113,7 +119,8 @@ function card(p) {
   };
   pic.append(img, heart);
   body.append(el("h2", p.name));
-  [p.speciality, p.area, p.category, p.status === "verified" ? "✅ Verified by locals" : "Not yet verified"].filter(Boolean).forEach(t => body.append(el("span", t, "tag")));
+  const d = distance(p);
+  [d < Infinity && `📍 ${p.approx ? "approx. " : ""}${d.toFixed(1)} km`, p.speciality, p.area, p.category, p.status === "verified" ? "✅ Verified by locals" : "Not yet verified"].filter(Boolean).forEach(t => body.append(el("span", t, "tag")));
   body.append(Object.assign(el("a", "Take me there →", "go"), {target: "_blank", rel: "noopener",
     href: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent([p.name, p.area, p.city].filter(Boolean).join(", "))}));
   card.append(pic, body);
@@ -124,7 +131,8 @@ function matches() {
   const q = $("q").value.trim().toLowerCase();
   return PLACES.filter(p => p.city === city &&
     (category === "All" || (category === "❤ Saved" ? saved.includes(key(p)) : p.category === category)) &&
-    `${p.name} ${p.area} ${p.speciality}`.toLowerCase().includes(q));
+    `${p.name} ${p.area} ${p.speciality}`.toLowerCase().includes(q))
+    .sort((a, b) => (distance(a) - distance(b)) || 0); // nearest first; unknown ones keep their order, last
 }
 
 function render(list = matches()) {
@@ -169,6 +177,8 @@ $("locBtn").onclick = () => {
   if (!navigator.geolocation) return say("Location is not supported on this browser. Search your city instead.");
   say("Finding you…");
   navigator.geolocation.getCurrentPosition(({coords}) => {
+    userPos = [coords.latitude, coords.longitude];
+    render();
     const [near] = available.filter(c => COORDS[c])
       .map(c => ({c, d: km(coords.latitude, coords.longitude, ...COORDS[c])}))
       .sort((a, b) => a.d - b.d);
