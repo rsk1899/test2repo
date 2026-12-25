@@ -27,6 +27,9 @@ jobs:
           node -e 'const f="capacitor.config.json",c=require("./"+f);c.server={url:"https://test2repo.amplify.app"};require("fs").writeFileSync(f,JSON.stringify(c))'
           npx cap add android
           cp -r android-icons/res/. android/app/src/main/res/
+          MANIFEST=android/app/src/main/AndroidManifest.xml
+          sed -i 's#</manifest>#    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n</manifest>#' "$MANIFEST"
+          grep ACCESS_FINE_LOCATION "$MANIFEST"
       - name: Build and sign release APK
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
