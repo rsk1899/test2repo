@@ -23,7 +23,13 @@ for p in places:
             print("FOUND", p["name"], "->", hit[0]["display_name"])
             break
     else:
-        missing.append(f'{p["name"]} ({p["city"]})')
+        # fall back to the locality, marked as approximate
+        hit = p["area"] and search(f'{p["area"]}, {p["city"]}')
+        if hit:
+            p["lat"], p["lon"], p["approx"] = float(hit[0]["lat"]), float(hit[0]["lon"]), True
+            print("APPROX", p["name"], "->", hit[0]["display_name"])
+        else:
+            missing.append(f'{p["name"]} ({p["city"]})')
 
 open("places.js", "w", encoding="utf-8").write(
     head + "const PLACES = " + json.dumps(places, ensure_ascii=False, indent=1) + ";\n")
