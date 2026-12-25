@@ -25,6 +25,9 @@ input,button{font:inherit;color:var(--navy);border:var(--line);border-radius:10p
 input{flex:1;min-width:0;width:100%}
 button{font-weight:800;cursor:pointer}
 #open{background:var(--lime);white-space:nowrap}
+#locBtn{width:100%;margin-top:8px}
+#locMsg{font-size:13px;margin-top:6px}
+#locMsg:empty{display:none}
 #panel{display:flex;flex-wrap:wrap;gap:8px;max-height:260px;overflow:auto;margin-top:10px}
 #panel[hidden]{display:none}
 h1{font-size:clamp(34px,9vw,58px);line-height:1;letter-spacing:-1.5px;margin-top:22px}
@@ -52,6 +55,8 @@ footer{font-size:12px;color:#555c7d;padding:28px 0}
 <header><div class="wrap">
 <div class="brand"><span class="walker" role="img" aria-label="Hungrito mascot walking"><i></i><i></i><i></i></span>hungrito</div>
 <div class="row"><input id="citySearch" list="cityList" placeholder="📍 Search your city" aria-label="Search city" autocomplete="off"><button id="open" aria-expanded="false">Cities ▾</button></div>
+<button id="locBtn" type="button">📍 Use my location</button>
+<p id="locMsg" aria-live="polite"></p>
 <datalist id="cityList"></datalist>
 <div id="panel" hidden></div>
 <h1>Secret places.<span>Epic flavours.</span></h1>
@@ -151,6 +156,31 @@ $("citySearch").onkeydown = e => {
 };
 $("q").oninput = () => render();
 $("surprise").onclick = () => { const l = matches(); if (l.length) render([l[Math.floor(Math.random() * l.length)]]); };
+
+// Device location: approximate city centres [latitude, longitude]. Location stays on the device.
+const COORDS = {Pune:[18.52,73.857], Mumbai:[19.076,72.878], Kolhapur:[16.705,74.243], Jaipur:[26.912,75.787], Kochi:[9.931,76.267], Delhi:[28.614,77.209], Bengaluru:[12.972,77.595], Hyderabad:[17.385,78.487], Chennai:[13.083,80.271], Kolkata:[22.573,88.364], Ahmedabad:[23.023,72.571], Nagpur:[21.146,79.088], Nashik:[19.998,73.79]};
+function km(lat1, lon1, lat2, lon2) {
+  const r = Math.PI / 180;
+  const a = Math.sin((lat2 - lat1) * r / 2) ** 2 + Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin((lon2 - lon1) * r / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(a));
+}
+$("locBtn").onclick = () => {
+  const say = t => $("locMsg").textContent = t;
+  if (!navigator.geolocation) return say("Location is not supported on this browser. Search your city instead.");
+  say("Finding you…");
+  navigator.geolocation.getCurrentPosition(({coords}) => {
+    const [near] = available.filter(c => COORDS[c])
+      .map(c => ({c, d: km(coords.latitude, coords.longitude, ...COORDS[c])}))
+      .sort((a, b) => a.d - b.d);
+    if (!near || near.d > 50) return say("No listings near you yet. Pick a city above.");
+    category = "All";
+    $("q").value = "";
+    pick(near.c);
+    say(`Showing places in ${near.c}.`);
+  }, err => say(err.code === 1 ? "Location permission was denied. Search your city instead." : "Could not get your location. Please try again."),
+  {timeout: 10000});
+};
+
 $("citySearch").value = city;
 render();
 </script>
