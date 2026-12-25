@@ -25,7 +25,11 @@ input,button{font:inherit;color:var(--navy);border:var(--line);border-radius:10p
 input{flex:1;min-width:0;width:100%}
 button{font-weight:800;cursor:pointer}
 #open{background:var(--lime);white-space:nowrap}
-#locBtn{width:100%;margin-top:8px}
+dialog{margin:auto;max-width:320px;padding:20px;border:var(--line);border-radius:14px;color:var(--navy)}
+dialog::backdrop{background:rgba(13,20,64,.7)}
+dialog p{margin:8px 0 14px}
+dialog button{width:100%;margin-top:8px}
+#locRetry{background:var(--lime)}
 #locMsg{font-size:13px;margin-top:6px}
 #locMsg:empty{display:none}
 #panel{display:flex;flex-wrap:wrap;gap:8px;max-height:260px;overflow:auto;margin-top:10px}
@@ -55,7 +59,6 @@ footer{font-size:12px;color:#555c7d;padding:28px 0}
 <header><div class="wrap">
 <div class="brand"><span class="walker" role="img" aria-label="Hungrito mascot walking"><i></i><i></i><i></i></span>hungrito</div>
 <div class="row"><input id="citySearch" list="cityList" placeholder="📍 Search your city" aria-label="Search city" autocomplete="off"><button id="open" aria-expanded="false">Cities ▾</button></div>
-<button id="locBtn" type="button">📍 Use my location</button>
 <p id="locMsg" aria-live="polite"></p>
 <datalist id="cityList"></datalist>
 <div id="panel" hidden></div>
@@ -69,6 +72,14 @@ footer{font-size:12px;color:#555c7d;padding:28px 0}
 <div id="list"></div>
 <footer>Listings come from web guides and © OpenStreetMap contributors and are not yet confirmed by locals. Check before you go. Card artwork is an illustration, not a photo of the place.</footer>
 </main>
+<dialog id="locAsk">
+<form method="dialog">
+<h2>Turn on location</h2>
+<p>Hungrito needs your location to show the nearest places first. If Try again doesn't work, allow Location for Hungrito in your phone or browser settings.</p>
+<button id="locRetry" value="retry">Try again</button>
+<button value="later">Not now</button>
+</form>
+</dialog>
 <script src="places.js"></script>
 <script src="osm.js"></script>
 <script>
@@ -172,11 +183,15 @@ function km(lat1, lon1, lat2, lon2) {
   const a = Math.sin((lat2 - lat1) * r / 2) ** 2 + Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin((lon2 - lon1) * r / 2) ** 2;
   return 12742 * Math.asin(Math.sqrt(a));
 }
-$("locBtn").onclick = () => {
+let locTimer;
+// showPopup: whether a denial should open the pop-up
+function locate(showPopup = true) {
+  clearTimeout(locTimer);
   const say = t => $("locMsg").textContent = t;
   if (!navigator.geolocation) return say("Location is not supported on this browser. Search your city instead.");
   say("Finding you…");
   navigator.geolocation.getCurrentPosition(({coords}) => {
+    clearTimeout(locTimer);
     userPos = [coords.latitude, coords.longitude];
     render();
     const [near] = available.filter(c => COORDS[c])
@@ -187,13 +202,23 @@ $("locBtn").onclick = () => {
     $("q").value = "";
     pick(near.c);
     say(`Showing places in ${near.c}.`);
-  }, err => say(err.code === 1 ? "Location permission was denied. Search your city instead." : "Could not get your location. Please try again."),
-  {timeout: 10000});
+  }, err => {
+    say(err.code === 1 ? "Location permission was denied. Search your city instead." : "Could not get your location.");
+    if (err.code === 1 && showPopup && !$("locAsk").open) {
+      $("locAsk").returnValue = "";
+      $("locAsk").showModal();
+    }
+  }, {timeout: 10000});
+}
+// after the pop-up is closed, check again (and show it again if still denied) in one minute
+$("locAsk").onclose = () => {
+  if ($("locAsk").returnValue === "retry") locate(false); // clears the old timer
+  locTimer = setTimeout(locate, 60000);
 };
 
 $("citySearch").value = city;
 render();
-$("locBtn").click(); // ask for location on app open
+locate(); // ask for location on app open
 </script>
 </body>
 </html>
