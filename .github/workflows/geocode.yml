@@ -1,0 +1,17 @@
+name: Add coordinates
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+
+jobs:
+  geocode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 scripts/geocode.py
+      - name: Save places.js
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --quiet places.js || (git commit -m "Add coordinates from OpenStreetMap" places.js && git push)
