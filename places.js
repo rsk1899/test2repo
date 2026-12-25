@@ -8,7 +8,10 @@ const PLACES = [
   "speciality": "Misal pav",
   "source": "https://indiago.app/en/pune/breakfast/",
   "status": "pending",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "lat": 18.5155793,
+  "lon": 73.8510765,
+  "approx": true
  },
  {
   "city": "Pune",
@@ -18,7 +21,9 @@ const PLACES = [
   "speciality": "Green and sweet misal pav",
   "source": "https://indiandistricts.in/cultures/maharashtra/pune/food/",
   "status": "pending",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "lat": 18.5179494,
+  "lon": 73.8591757
  },
  {
   "city": "Pune",
@@ -28,7 +33,10 @@ const PLACES = [
   "speciality": "Misal",
   "source": "https://www.goya.in/blog/a-misal-trail-through-pune",
   "status": "pending",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "lat": 18.5196556,
+  "lon": 73.8650032,
+  "approx": true
  },
  {
   "city": "Pune",
@@ -48,7 +56,10 @@ const PLACES = [
   "speciality": "Very spicy misal",
   "source": "https://indiago.app/en/pune/breakfast/",
   "status": "pending",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "lat": 18.4894205,
+  "lon": 73.821347,
+  "approx": true
  },
  {
   "city": "Pune",
@@ -58,7 +69,10 @@ const PLACES = [
   "speciality": "Ramnath misal",
   "source": "https://www.mypunepulse.com/from-bun-maska-to-misal-8-iconic-pune-eateries-that-have-shaped-the-citys-culinary-legacy/",
   "status": "pending",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "lat": 18.5107764,
+  "lon": 73.8502149,
+  "approx": true
  },
  {
   "city": "Pune",
@@ -68,7 +82,10 @@ const PLACES = [
   "speciality": "Parsi dhansak",
   "source": "https://www.cityshor.com/public/pune/the-5-old-iconic-eateries-every-punekar-should-visit",
   "status": "pending",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "lat": 18.5216239,
+  "lon": 73.8717527,
+  "approx": true
  },
  {
   "city": "Pune",
@@ -78,7 +95,9 @@ const PLACES = [
   "speciality": "Bun maska and Irani chai",
   "source": "https://indiandistricts.in/cultures/maharashtra/pune/food/",
   "status": "pending",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "lat": 18.5523169,
+  "lon": 73.7938289
  },
  {
   "city": "Mumbai",
@@ -88,7 +107,9 @@ const PLACES = [
   "speciality": "Vada pav",
   "source": "https://www.baconismagic.ca/?p=62557",
   "status": "pending",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "lat": 19.0205197,
+  "lon": 72.8313766
  },
  {
   "city": "Mumbai",
@@ -98,7 +119,9 @@ const PLACES = [
   "speciality": "Misal pav",
   "source": "https://www.baconismagic.ca/?p=62557",
   "status": "pending",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "lat": 19.0256504,
+  "lon": 72.8405857
  },
  {
   "city": "Mumbai",
@@ -108,7 +131,10 @@ const PLACES = [
   "speciality": "Vada pav",
   "source": "https://www.freepressjournal.in/ampstories/lifestyle/monsoon-in-mumbai-is-incomplete-without-these-5-iconic-vada-pavs",
   "status": "pending",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "lat": 18.9414186,
+  "lon": 72.8354328,
+  "approx": true
  },
  {
   "city": "Mumbai",
@@ -118,7 +144,10 @@ const PLACES = [
   "speciality": "Vada pav",
   "source": "https://www.freepressjournal.in/ampstories/lifestyle/monsoon-in-mumbai-is-incomplete-without-these-5-iconic-vada-pavs",
   "status": "pending",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "lat": 18.9766219,
+  "lon": 72.8327936,
+  "approx": true
  },
  {
   "city": "Mumbai",
@@ -138,7 +167,10 @@ const PLACES = [
   "speciality": "Kolhapuri misal",
   "source": "https://www.tripadvisor.com/--d10247501.html",
   "status": "pending",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "lat": 16.7336399,
+  "lon": 74.2435951,
+  "approx": true
  },
  {
   "city": "Kolhapur",
@@ -148,7 +180,9 @@ const PLACES = [
   "speciality": "Tambda and pandhra rassa thali",
   "source": "https://www.tripadvisor.com/--d1094448.html",
   "status": "pending",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "lat": 16.703268,
+  "lon": 74.2507101
  },
  {
   "city": "Jaipur",
@@ -158,7 +192,9 @@ const PLACES = [
   "speciality": "Pyaaz kachori",
   "source": "https://www.district.in/blog/street-food-jaipur",
   "status": "pending",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "lat": 26.924236,
+  "lon": 75.8217742
  },
  {
   "city": "Jaipur",
@@ -178,7 +214,10 @@ const PLACES = [
   "speciality": "Rabri",
   "source": "https://www.timeout.com/india/restaurants/best-restaurants-jaipur",
   "status": "pending",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "lat": 26.9229133,
+  "lon": 75.8089218,
+  "approx": true
  },
  {
   "city": "Jaipur",
@@ -188,7 +227,9 @@ const PLACES = [
   "speciality": "Kachori and samosa",
   "source": "https://www.outlooktraveller.com/amp/story/experiences/food-and-drink/best-street-food-in-jaipur",
   "status": "pending",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "lat": 26.9244371,
+  "lon": 75.8248934
  },
  {
   "city": "Jaipur",
@@ -198,7 +239,10 @@ const PLACES = [
   "speciality": "Lassi",
   "source": "https://www.district.in/blog/breakfast-in-old-jaipur",
   "status": "pending",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "lat": 26.9160258,
+  "lon": 75.8015394,
+  "approx": true
  },
  {
   "city": "Kochi",
@@ -218,7 +262,9 @@ const PLACES = [
   "speciality": "Coffee",
   "source": "https://www.outlooktraveller.com/experiences/food-and-drink/from-gujarati-cuisine-to-traditional-keralite-dishes-here-are-the-best-places-to-eat-in-kochi",
   "status": "pending",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "lat": 9.9666408,
+  "lon": 76.2430255
  },
  {
   "city": "Kolhapur",
@@ -243,7 +289,10 @@ const PLACES = [
   "status": "pending",
   "checked": "",
   "address": "Shop 5-6, 9th Lane, Sanchayani Park, Rajarampuri, Kolhapur 416008",
-  "price": "Misal pav ₹60; extra pav ₹5; suki misal ₹45 (published Sep 2026; reconfirm)"
+  "price": "Misal pav ₹60; extra pav ₹5; suki misal ₹45 (published Sep 2026; reconfirm)",
+  "lat": 16.7027362,
+  "lon": 74.2376798,
+  "approx": true
  },
  {
   "city": "Kolhapur",
@@ -265,7 +314,10 @@ const PLACES = [
   "source": "",
   "status": "pending",
   "checked": "",
-  "address": "9th Lane, Mali Colony, Sanmitra Housing Society, Rajarampuri, Kolhapur 416008"
+  "address": "9th Lane, Mali Colony, Sanmitra Housing Society, Rajarampuri, Kolhapur 416008",
+  "lat": 16.7027362,
+  "lon": 74.2376798,
+  "approx": true
  },
  {
   "city": "Kolhapur",
@@ -276,7 +328,10 @@ const PLACES = [
   "source": "",
   "status": "pending",
   "checked": "",
-  "address": "Off Dasara Chowk, behind CPR, New Shahupuri, Kolhapur 416002"
+  "address": "Off Dasara Chowk, behind CPR, New Shahupuri, Kolhapur 416002",
+  "lat": 16.706387,
+  "lon": 74.2364696,
+  "approx": true
  },
  {
   "city": "Kolhapur",
@@ -287,7 +342,10 @@ const PLACES = [
   "source": "",
   "status": "pending",
   "checked": "",
-  "address": "Kadamwadi Road, opposite Hotel Lisha, Laxminarayan Nagar, Tarabai Park, Kolhapur 416003"
+  "address": "Kadamwadi Road, opposite Hotel Lisha, Laxminarayan Nagar, Tarabai Park, Kolhapur 416003",
+  "lat": 16.7120318,
+  "lon": 74.2450472,
+  "approx": true
  },
  {
   "city": "Kolhapur",
@@ -299,7 +357,10 @@ const PLACES = [
   "status": "pending",
   "checked": "",
   "address": "Shop 1, Sankutula Apartment, 6th Lane, near Sai Cardiac Center, Rajarampuri, Kolhapur 416008",
-  "price": "Around ₹60 reported in an older customer review; reconfirm"
+  "price": "Around ₹60 reported in an older customer review; reconfirm",
+  "lat": 16.7027362,
+  "lon": 74.2376798,
+  "approx": true
  },
  {
   "city": "Kolhapur",
@@ -322,7 +383,10 @@ const PLACES = [
   "source": "",
   "status": "pending",
   "checked": "",
-  "address": "348-B, near Binkhambi Ganesh Mandir, Mangalwar Peth, C Ward, Kolhapur 416012"
+  "address": "348-B, near Binkhambi Ganesh Mandir, Mangalwar Peth, C Ward, Kolhapur 416012",
+  "lat": 16.689968,
+  "lon": 74.2280531,
+  "approx": true
  },
  {
   "city": "Kolhapur",
@@ -333,7 +397,10 @@ const PLACES = [
   "source": "",
   "status": "pending",
   "checked": "",
-  "address": "Abhishek Heights, beside HDFC Bank, Tarabai Park, Kolhapur 416003"
+  "address": "Abhishek Heights, beside HDFC Bank, Tarabai Park, Kolhapur 416003",
+  "lat": 16.7120318,
+  "lon": 74.2450472,
+  "approx": true
  },
  {
   "city": "Kolhapur",
@@ -345,7 +412,10 @@ const PLACES = [
   "status": "pending",
   "checked": "",
   "address": "Gujari Corner, Mahadwar Road, near Mahalaxmi Temple, Kolhapur 416012",
-  "instagram": "@chorage_misal_kolhapur"
+  "instagram": "@chorage_misal_kolhapur",
+  "lat": 16.6948575,
+  "lon": 74.2228947,
+  "approx": true
  },
  {
   "city": "Kolhapur",
@@ -356,7 +426,10 @@ const PLACES = [
   "source": "",
   "status": "pending",
   "checked": "",
-  "address": "Shop 1, 1020, Bhoi Galli, Raviwar Peth, C Ward, Kolhapur 416002"
+  "address": "Shop 1, 1020, Bhoi Galli, Raviwar Peth, C Ward, Kolhapur 416002",
+  "lat": 16.6954962,
+  "lon": 74.2294964,
+  "approx": true
  },
  {
   "city": "Kolhapur",
@@ -378,7 +451,10 @@ const PLACES = [
   "source": "",
   "status": "pending",
   "checked": "",
-  "address": "Senapati Bapat Road, 9th Lane, near Sanchayani Park, Rajarampuri, Kolhapur 416008"
+  "address": "Senapati Bapat Road, 9th Lane, near Sanchayani Park, Rajarampuri, Kolhapur 416008",
+  "lat": 16.7027362,
+  "lon": 74.2376798,
+  "approx": true
  },
  {
   "city": "Kolhapur",
@@ -390,7 +466,10 @@ const PLACES = [
   "status": "pending",
   "checked": "",
   "address": "Tarabai Park, Kolhapur 416003",
-  "price": "Khandoli ₹40; cheese toast ₹60 (Pramod Bathija reel; reconfirm)"
+  "price": "Khandoli ₹40; cheese toast ₹60 (Pramod Bathija reel; reconfirm)",
+  "lat": 16.7120318,
+  "lon": 74.2450472,
+  "approx": true
  },
  {
   "city": "Kolhapur",
@@ -401,7 +480,10 @@ const PLACES = [
   "source": "https://www.youtube.com/watch?v=4UtsNNB-In8",
   "status": "pending",
   "checked": "",
-  "address": "597, 2nd Lane, E Ward, Shahupuri, Kolhapur 416001"
+  "address": "597, 2nd Lane, E Ward, Shahupuri, Kolhapur 416001",
+  "lat": 16.7002439,
+  "lon": 74.2365115,
+  "approx": true
  },
  {
   "city": "Kolhapur",
@@ -412,7 +494,10 @@ const PLACES = [
   "source": "",
   "status": "pending",
   "checked": "",
-  "address": "Ford Corner Road, near Reliance Mall, Laxmipuri, Kolhapur 416002"
+  "address": "Ford Corner Road, near Reliance Mall, Laxmipuri, Kolhapur 416002",
+  "lat": 16.69911,
+  "lon": 74.229576,
+  "approx": true
  },
  {
   "city": "Kolhapur",
@@ -423,7 +508,10 @@ const PLACES = [
   "source": "",
   "status": "pending",
   "checked": "",
-  "address": "241/4 E Ward, Ajinkyatara Road, Tarabai Park, Kolhapur 416003"
+  "address": "241/4 E Ward, Ajinkyatara Road, Tarabai Park, Kolhapur 416003",
+  "lat": 16.7120318,
+  "lon": 74.2450472,
+  "approx": true
  },
  {
   "city": "Kolhapur",
@@ -479,7 +567,10 @@ const PLACES = [
   "source": "",
   "status": "pending",
   "checked": "",
-  "address": "Shop 1, Nishigandha Apartments, 692, 2nd Lane, E Ward, Shahupuri, Kolhapur 416001"
+  "address": "Shop 1, Nishigandha Apartments, 692, 2nd Lane, E Ward, Shahupuri, Kolhapur 416001",
+  "lat": 16.7002439,
+  "lon": 74.2365115,
+  "approx": true
  },
  {
   "city": "Kolhapur",
@@ -490,7 +581,10 @@ const PLACES = [
   "source": "",
   "status": "pending",
   "checked": "",
-  "address": "4th Lane, Mahalaxminagar, Poorvarang, Rajarampuri, Kolhapur 416008"
+  "address": "4th Lane, Mahalaxminagar, Poorvarang, Rajarampuri, Kolhapur 416008",
+  "lat": 16.7027362,
+  "lon": 74.2376798,
+  "approx": true
  },
  {
   "city": "Kolhapur",
@@ -501,7 +595,10 @@ const PLACES = [
   "source": "",
   "status": "pending",
   "checked": "",
-  "address": "Mali Colony, Takala, Rajarampuri, Kolhapur 416008"
+  "address": "Mali Colony, Takala, Rajarampuri, Kolhapur 416008",
+  "lat": 16.6981418,
+  "lon": 74.2469533,
+  "approx": true
  },
  {
   "city": "Kolhapur",
@@ -512,7 +609,10 @@ const PLACES = [
   "source": "https://www.justdial.com/Kolhapur/Just-Bake-Cake-Shop-and-Coffe-House-Kolhapur-Oppsasane-Ground-Tarabai-Park/0231PX231-X231-140113140453-E3V4_BZDET",
   "status": "pending",
   "checked": "",
-  "address": "Atharva Empire, below Waman Hari Pethe Jewellers, opposite Sasane Ground, Tarabai Park, Kolhapur 416003"
+  "address": "Atharva Empire, below Waman Hari Pethe Jewellers, opposite Sasane Ground, Tarabai Park, Kolhapur 416003",
+  "lat": 16.7120318,
+  "lon": 74.2450472,
+  "approx": true
  },
  {
   "city": "Kolhapur",
@@ -534,7 +634,10 @@ const PLACES = [
   "source": "",
   "status": "pending",
   "checked": "",
-  "address": "Shiv Kunj Apartment, 2nd Lane, near Brand Bucket, Rajarampuri, Kolhapur 416008"
+  "address": "Shiv Kunj Apartment, 2nd Lane, near Brand Bucket, Rajarampuri, Kolhapur 416008",
+  "lat": 16.7027362,
+  "lon": 74.2376798,
+  "approx": true
  },
  {
   "city": "Kolhapur",
@@ -545,7 +648,10 @@ const PLACES = [
   "source": "",
   "status": "pending",
   "checked": "",
-  "address": "NH4, Gokul Shirgaon Road, Ujalaiwadi, Kolhapur 416004"
+  "address": "NH4, Gokul Shirgaon Road, Ujalaiwadi, Kolhapur 416004",
+  "lat": 16.6646285,
+  "lon": 74.2706915,
+  "approx": true
  },
  {
   "city": "Kolhapur",
@@ -556,7 +662,10 @@ const PLACES = [
   "source": "",
   "status": "pending",
   "checked": "",
-  "address": "RTO Office Road, opposite Datta Mandir, Tarabai Park, Kolhapur 416003"
+  "address": "RTO Office Road, opposite Datta Mandir, Tarabai Park, Kolhapur 416003",
+  "lat": 16.7120318,
+  "lon": 74.2450472,
+  "approx": true
  },
  {
   "city": "Kolhapur",
@@ -568,7 +677,10 @@ const PLACES = [
   "status": "pending",
   "checked": "",
   "address": "11th Lane, near Hanuman Temple, Shahu Mill Road, Rajarampuri, Kolhapur 416008",
-  "instagram": "@hotel_aarambh_kolhapur"
+  "instagram": "@hotel_aarambh_kolhapur",
+  "lat": 16.7027362,
+  "lon": 74.2376798,
+  "approx": true
  },
  {
   "city": "Kolhapur",
@@ -579,7 +691,10 @@ const PLACES = [
   "source": "",
   "status": "pending",
   "checked": "",
-  "address": "Atharva Avenue, 7th Lane, Poorvarang, Mahalaxminagar, Rajarampuri, Kolhapur 416008"
+  "address": "Atharva Avenue, 7th Lane, Poorvarang, Mahalaxminagar, Rajarampuri, Kolhapur 416008",
+  "lat": 16.7027362,
+  "lon": 74.2376798,
+  "approx": true
  },
  {
   "city": "Kolhapur",
@@ -590,7 +705,9 @@ const PLACES = [
   "source": "https://www.youtube.com/watch?v=4UtsNNB-In8",
   "status": "pending",
   "checked": "",
-  "address": "Shop 32, Shahaji Law College Complex, Rajarampuri Main Road, opposite Appa's Complex, Kolhapur 416001"
+  "address": "Shop 32, Shahaji Law College Complex, Rajarampuri Main Road, opposite Appa's Complex, Kolhapur 416001",
+  "lat": 16.6990999,
+  "lon": 74.2419027
  },
  {
   "city": "Kolhapur",
@@ -613,7 +730,10 @@ const PLACES = [
   "source": "https://www.instagram.com/pramodbathija/",
   "status": "pending",
   "checked": "",
-  "address": "Bhausinhaji Road, Somwar Peth, C Ward, Kolhapur 416002"
+  "address": "Bhausinhaji Road, Somwar Peth, C Ward, Kolhapur 416002",
+  "lat": 16.1117574,
+  "lon": 74.2084122,
+  "approx": true
  },
  {
   "city": "Kolhapur",
@@ -637,7 +757,10 @@ const PLACES = [
   "status": "pending",
   "checked": "",
   "address": "1188, Rajesh Apartment, 6th Lane, near Sai Cardiac Hospital, Mahalaxminagar, Rajarampuri, Kolhapur 416008",
-  "price": "₹90 / ₹65 / ₹60 respectively in Pramod Bathija reel (reconfirm)"
+  "price": "₹90 / ₹65 / ₹60 respectively in Pramod Bathija reel (reconfirm)",
+  "lat": 16.7027362,
+  "lon": 74.2376798,
+  "approx": true
  },
  {
   "city": "Kolhapur",
@@ -648,7 +771,10 @@ const PLACES = [
   "source": "https://www.youtube.com/watch?v=4UtsNNB-In8",
   "status": "pending",
   "checked": "",
-  "address": "Ardha Shivaji Putala, Shivaji Peth A Ward, C Ward, Kolhapur 416012"
+  "address": "Ardha Shivaji Putala, Shivaji Peth A Ward, C Ward, Kolhapur 416012",
+  "lat": 16.6908284,
+  "lon": 74.220178,
+  "approx": true
  },
  {
   "city": "Kolhapur",
