@@ -104,6 +104,23 @@ function distance(p) {
   return userPos && !isNaN(lat) && !isNaN(lon) ? km(...userPos, lat, lon) : Infinity;
 }
 
+// photo for the dish; otherwise a general one for the category; otherwise any we have
+function dishFor(p, text) {
+  if (typeof DISH_PHOTOS === "undefined") return;
+  const exact = DISH_PHOTOS.find(x => new RegExp(x.match).test(text));
+  if (exact) return exact;
+  const category = `${p.category}`.toLowerCase();
+  const names = /cafe|bakery/.test(category) ? ["coffee", "chai"]
+    : /dessert|sweet/.test(category) ? ["sweets", "ice-cream", "jalebi"]
+    : /street|snack|fast/.test(category) ? ["samosa", "kachori", "vada-pav"]
+    : ["thali", "mutton", "fish-thali"];
+  for (const n of names) {
+    const found = DISH_PHOTOS.find(x => x.photo === `dishes/${n}.jpg`);
+    if (found) return found;
+  }
+  return DISH_PHOTOS[0];
+}
+
 function card(p) {
   const card = el("article"), pic = el("div", "", "pic"), body = el("div", "", "body");
   const heart = el("button", saved.includes(key(p)) ? "♥" : "♡");
@@ -117,7 +134,7 @@ function card(p) {
   const title = el("h2", p.name);
   // the place's own photo if we have one, else a labelled photo of its dish
   const text = `${p.speciality} ${p.name}`.toLowerCase();
-  const dish = !p.photo && typeof DISH_PHOTOS !== "undefined" && DISH_PHOTOS.find(x => new RegExp(x.match).test(text));
+  const dish = !p.photo && dishFor(p, text);
   const head = el("div", "", "head");
   head.append(title);
   body.append(head);
