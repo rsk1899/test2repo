@@ -1,0 +1,15 @@
+{
+  "name": "test2repo",
+  "deploy": {
+    "install": "npm install",
+    "build": "npm run build",
+    "output_directory": "dist"
+  },
+  "backend": {
+    "auth": {
+      "appName": "Hungrito",
+      "emailAndPassword": { "enabled": true }
+    }
+  },
+  "env": { "preview": {}, "production": {} }
+}
