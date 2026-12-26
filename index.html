@@ -45,7 +45,9 @@ main{padding-top:18px}
 article{background:#fff;border:var(--line);border-radius:14px;overflow:hidden;box-shadow:5px 5px 0 var(--navy)}
 .pic{position:relative;border-bottom:var(--line)}
 .pic img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
-.pic button{position:absolute;right:10px;top:10px;width:42px;height:42px;padding:0;color:var(--pink);font-size:22px}
+.heart{flex:none;width:42px;height:42px;padding:0;color:var(--pink);font-size:22px}
+.label{position:absolute;left:10px;bottom:10px;background:var(--navy);color:#fff;font-size:12px;border-radius:6px;padding:3px 8px}
+.pic .heart{position:absolute;right:10px;top:10px}
 .body{padding:14px}
 h2{font-size:21px;line-height:1.15}
 .tag{display:inline-block;border:1.5px solid var(--navy);border-radius:6px;padding:2px 8px;margin:8px 6px 0 0;font-size:12px}
@@ -70,7 +72,7 @@ footer{font-size:12px;color:#555c7d;padding:28px 0}
 <div id="filters"></div>
 <p id="count" aria-live="polite"></p>
 <div id="list"></div>
-<footer>Listings come from web guides and © OpenStreetMap contributors and are not yet confirmed by locals. Check before you go. Card artwork is an illustration, not a photo of the place.</footer>
+<footer>Listings come from web guides and © OpenStreetMap contributors and are not yet confirmed by locals. Check before you go.</footer>
 </main>
 <dialog id="locAsk">
 <form method="dialog">
@@ -82,6 +84,7 @@ footer{font-size:12px;color:#555c7d;padding:28px 0}
 </dialog>
 <script src="places.js"></script>
 <script src="osm.js"></script>
+<script src="dishes.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const el = (tag, text, cls) => Object.assign(document.createElement(tag), {textContent: text || "", className: cls || ""});
@@ -95,22 +98,6 @@ let city = counts.Pune ? "Pune" : available[0], category = "All", saved = [], us
 try { saved = JSON.parse(localStorage.getItem("saved")) || []; } catch {}
 
 const key = p => p.city + "|" + p.name;
-const FOOD = [[/misal/,"🍲","🌶️","🍞"],[/vada/,"🍔","🌶️","🥔"],[/biryani/,"🍛","🍗","🌿"],[/coffee|chai|cafe/,"☕","🥐","🍪"],[/lassi|juice/,"🥛","🥭","🌸"],[/ice|dessert|sweet|rabri/,"🍨","🍓","🍫"],[/baker|cake|bun/,"🥐","🍞","🧁"],[/pizza/,"🍕","🍅","🌿"],[/burger|fast/,"🍔","🍟","🥤"],[/chinese|noodle/,"🍜","🥟","🥢"],[/south|dosa|idli/,"🥞","🥥","🌿"],[/kachori|street|samosa/,"🥟","🌶️","🍋"],[/fish|seafood/,"🐟","🍋","🌿"],[/./,"🍽️","🫓","🥗"]];
-
-// one artwork per place: colours and layout come from its id
-function art(p) {
-  let h = 2166136261;
-  for (const c of key(p) + p.source) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
-  const rnd = n => (h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0) % n;
-  const [, main, a, b] = FOOD.find(f => f[0].test(`${p.speciality} ${p.name} ${p.category}`.toLowerCase()));
-  const hue = rnd(360);
-  let dots = "";
-  for (let i = 0; i < 14; i++) dots += `<circle cx="${rnd(640)}" cy="${rnd(360)}" r="${4 + rnd(38)}" fill="hsl(${(hue + rnd(90)) % 360} 95% 72%)" opacity=".45"/>`;
-  const item = (e, x, y, s) => `<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" transform="rotate(${rnd(31) - 15} ${x} ${y})">${e}</text>`;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360"><defs><linearGradient id="g" gradientTransform="rotate(${rnd(90)})"><stop stop-color="hsl(${hue} 80% 55%)"/><stop offset="1" stop-color="hsl(${(hue + 50 + rnd(80)) % 360} 85% 35%)"/></linearGradient></defs><rect width="640" height="360" fill="url(#g)"/>${dots}<circle cx="320" cy="180" r="${115 + rnd(20)}" fill="#fff"/><circle cx="320" cy="180" r="95" fill="none" stroke="hsl(${hue} 70% 80%)" stroke-width="6" stroke-dasharray="${2 + rnd(30)} ${4 + rnd(16)}"/>${item(main, 320, 225, 130)}${item(a, 110 + rnd(50), 140 + rnd(80), 70)}${item(b, 490 + rnd(50), 140 + rnd(80), 70)}</svg>`;
-  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-}
-
 // straight-line km from the user; Infinity when the location or the place's coordinates are unknown
 function distance(p) {
   const lat = parseFloat(p.lat), lon = parseFloat(p.lon ?? p.lng);
@@ -119,7 +106,6 @@ function distance(p) {
 
 function card(p) {
   const card = el("article"), pic = el("div", "", "pic"), body = el("div", "", "body");
-  const img = Object.assign(el("img"), {src: art(p), alt: "Illustration for " + p.name, loading: "lazy"});
   const heart = el("button", saved.includes(key(p)) ? "♥" : "♡");
   heart.setAttribute("aria-label", "Save " + p.name);
   heart.onclick = () => {
@@ -127,8 +113,30 @@ function card(p) {
     try { localStorage.setItem("saved", JSON.stringify(saved)); } catch {}
     render();
   };
-  pic.append(img, heart);
-  body.append(el("h2", p.name));
+  heart.className = "heart";
+  const title = el("h2", p.name);
+  // the place's own photo if we have one, else a labelled photo of its dish
+  const text = `${p.speciality} ${p.name}`.toLowerCase();
+  const dish = !p.photo && typeof DISH_PHOTOS !== "undefined" && DISH_PHOTOS.find(x => new RegExp(x.match).test(text));
+  const head = el("div", "", "head");
+  head.append(title);
+  body.append(head);
+  if (p.photo || dish) {
+    const img = Object.assign(el("img"), {src: p.photo || dish.photo, alt: p.photo ? "Photo of " + p.name : "Representative photo of the dish", loading: "lazy"});
+    let credit;
+    if (dish) {
+      pic.append(el("span", "Representative photo", "label"));
+      credit = el("p", "", "note");
+      credit.append(Object.assign(el("a", "Photo: " + dish.credit), {href: dish.link, target: "_blank", rel: "noopener"}));
+      body.append(credit);
+    } else if (p.photoCredit) body.append(el("p", "Photo: " + p.photoCredit, "note"));
+    img.onerror = () => { head.append(heart); pic.remove(); credit?.remove(); };
+    pic.prepend(img);
+    pic.append(heart);
+  } else {
+    pic.remove();
+    head.append(heart);
+  }
   const d = distance(p);
   [d < Infinity && `📍 ${p.approx ? "approx. " : ""}${d.toFixed(1)} km`, p.speciality, p.area, p.category, p.status === "verified" && "✅ Verified by locals"].filter(Boolean).forEach(t => body.append(el("span", t, "tag")));
   if (p.status !== "verified") {
