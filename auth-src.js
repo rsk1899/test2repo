@@ -141,7 +141,7 @@ function start(backend) {
       await task();
       if ($('authMsg').textContent === 'Please wait…') say('');
     } catch (err) {
-      say(err.message);
+      say(err instanceof TypeError ? 'Something went wrong. Please try again.' : err.message);
     }
     $('authSubmit').disabled = false;
   }
