@@ -18,13 +18,11 @@ function start(backend) {
   <form id="authForm">
     <input id="authName" placeholder="Full name" autocomplete="name" aria-label="Full name">
     <input id="authEmail" type="email" placeholder="Email" autocomplete="email" aria-label="Email">
-    <input id="authCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code" aria-label="Verification code">
     <input id="authPass" type="password" placeholder="Password (8+ characters)" aria-label="Password" minlength="8">
     <input id="authPass2" type="password" placeholder="Confirm password" aria-label="Confirm password" autocomplete="new-password">
     <button id="authSubmit"></button>
   </form>
   <p id="authMsg" aria-live="polite"></p>
-  <button type="button" class="link" id="authResend">Resend code</button>
   <button type="button" class="link" id="authForgot">Forgot password?</button>
   <button type="button" class="link" id="authSwitch"></button>
   <button type="button" id="authClose">Close</button>
@@ -35,12 +33,15 @@ function start(backend) {
   const VIEWS = {
     signin: ['Sign in', 'Sign in', ['authEmail', 'authPass', 'authForgot', 'authSwitch']],
     signup: ['Create account', 'Sign up', ['authName', 'authEmail', 'authPass', 'authPass2', 'authSwitch']],
-    verify: ['Verify your email', 'Verify', ['authCode', 'authResend', 'authSwitch']],
-    forgot: ['Forgot password', 'Send code', ['authEmail', 'authSwitch']],
-    reset: ['Set a new password', 'Save password', ['authCode', 'authPass', 'authPass2', 'authResend', 'authSwitch']],
+    check: ['Check your email', 'Resend link', ['authSwitch']],
+    forgot: ['Forgot password', 'Send link', ['authEmail', 'authSwitch']],
+    reset: ['Set a new password', 'Save password', ['authPass', 'authPass2', 'authSwitch']],
   };
-  const FIELDS = ['authName', 'authEmail', 'authCode', 'authPass', 'authPass2', 'authForgot', 'authResend', 'authSwitch'];
-  let view = 'signin', email = '', password = '';
+  const FIELDS = ['authName', 'authEmail', 'authPass', 'authPass2', 'authForgot', 'authSwitch'];
+  // where email links bring the user back (not possible from localhost)
+  const site = location.hostname === 'localhost' ? undefined : location.origin + location.pathname;
+  const token = new URLSearchParams(location.search).get('token');
+  let view = 'signin', email = '';
 
   const say = text => { $('authMsg').textContent = text; };
   function open(next, message = '') {
@@ -55,72 +56,86 @@ function start(backend) {
       if ($(id).tagName === 'INPUT') $(id).required = show;
     });
     $('authPass').autocomplete = next === 'signin' ? 'current-password' : 'new-password';
-    $('authCode').value = $('authPass').value = $('authPass2').value = '';
+    $('authPass').value = $('authPass2').value = '';
     say(message);
   }
 
   // every auth call returns { data, error }
   async function call(promise) {
     const { data, error } = await promise;
-    if (error) throw new Error(error.status === 429 || error.code === 'over_request_rate_limit'
-      ? 'Too many tries. Please wait a minute.' : error.message || 'Something went wrong. Please try again.');
+    if (error) {
+      const err = new Error(error.status === 429 || error.code === 'over_request_rate_limit'
+        ? 'Too many tries. Please wait a minute.' : error.message || 'Something went wrong. Please try again.');
+      err.code = error.code;
+      throw err;
+    }
     return data;
   }
-  const sendCode = type => call(auth.emailOtp.sendVerificationOtp({ email, type }));
+  const sendLink = () => call(auth.resendVerificationEmail({ email, callbackURL: site }));
+  const checkInbox = () => open('check', `Open the link we sent to ${email}, then sign in.`);
 
   const btn = Object.assign(document.createElement('button'), { id: 'authBtn', type: 'button', textContent: 'Sign in' });
   document.querySelector('.brand').append(btn);
   let user = null;
   const setUser = next => { user = next; btn.textContent = user ? 'Sign out' : 'Sign in'; };
-  auth.getSession().then(({ data }) => setUser(data?.user?.emailVerified ? data.user : null));
-
-  async function signIn() {
-    const data = await call(auth.signIn.email({ email, password }));
-    if (!data.user.emailVerified) {
-      await auth.signOut();
-      await sendCode('email-verification');
-      return open('verify', `Enter the code we sent to ${email}.`);
-    }
-    setUser(data.user);
-    password = '';
-    $('authForm').reset();
-    $('authBox').close();
-  }
+  auth.getSession().then(({ data }) => {
+    const found = data?.user || data?.session?.user;
+    setUser(found?.emailVerified ? found : null);
+  });
 
   const actions = {
     async signin() {
       email = value('authEmail');
-      password = $('authPass').value;
-      await signIn();
+      let data;
+      try {
+        data = await call(auth.signIn.email({ email, password: $('authPass').value }));
+      } catch (err) {
+        // the backend has already emailed a new link
+        if (err.code === 'EMAIL_NOT_VERIFIED') return checkInbox();
+        throw err;
+      }
+      if (!data.user.emailVerified) {
+        await auth.signOut();
+        await sendLink();
+        return checkInbox();
+      }
+      setUser(data.user);
+      $('authForm').reset();
+      $('authBox').close();
     },
     async signup() {
       email = value('authEmail');
-      password = $('authPass').value;
+      const password = $('authPass').value;
       if (password !== $('authPass2').value) throw new Error('Passwords do not match.');
-      await call(auth.signUp.email({ email, password, name: value('authName') }));
-      await sendCode('email-verification');
-      open('verify', `Enter the code we sent to ${email}.`);
+      const data = await call(auth.signUp.email({ email, password, name: value('authName'), callbackURL: site }));
+      // signed in straight away means no email went out yet
+      if (data?.session) {
+        await auth.signOut();
+        await sendLink();
+      }
+      checkInbox();
     },
-    async verify() {
-      await call(auth.emailOtp.verifyEmail({ email, otp: value('authCode') }));
-      await signIn();
+    async check() {
+      await sendLink();
+      say('Link sent. Check your inbox and spam folder.');
     },
     async forgot() {
       email = value('authEmail');
-      await sendCode('forget-password');
-      open('reset', `If ${email} has an account, a code is on its way.`);
+      await call(auth.requestPasswordReset({ email, redirectTo: site }));
+      say(`If ${email} has an account, a reset link is on its way.`);
     },
     async reset() {
-      const next = $('authPass').value;
-      if (next !== $('authPass2').value) throw new Error('Passwords do not match.');
-      await call(auth.emailOtp.resetPassword({ email, otp: value('authCode'), password: next }));
+      const newPassword = $('authPass').value;
+      if (newPassword !== $('authPass2').value) throw new Error('Passwords do not match.');
+      await call(auth.resetPassword({ token, newPassword }));
+      history.replaceState(null, '', location.pathname);
       open('signin', 'Password changed. Please sign in.');
     },
   };
 
   // one request at a time
   async function run(task) {
-    $('authSubmit').disabled = $('authResend').disabled = true;
+    $('authSubmit').disabled = true;
     say('Please wait…');
     try {
       await task();
@@ -128,14 +143,10 @@ function start(backend) {
     } catch (err) {
       say(err.message);
     }
-    $('authSubmit').disabled = $('authResend').disabled = false;
+    $('authSubmit').disabled = false;
   }
 
   $('authForm').onsubmit = e => { e.preventDefault(); run(actions[view]); };
-  $('authResend').onclick = () => run(async () => {
-    await sendCode(view === 'reset' ? 'forget-password' : 'email-verification');
-    say('New code sent.');
-  });
   $('authForgot').onclick = () => open('forgot');
   $('authSwitch').onclick = () => open(view === 'signin' ? 'signup' : 'signin');
   $('authClose').onclick = () => $('authBox').close();
@@ -144,4 +155,7 @@ function start(backend) {
     const { error } = await auth.signOut();
     if (!error) setUser(null);
   };
+
+  // arrived from a password reset link
+  if (token) { open('reset'); $('authBox').showModal(); }
 }
