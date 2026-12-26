@@ -104,21 +104,21 @@ function distance(p) {
   return userPos && !isNaN(lat) && !isNaN(lon) ? km(...userPos, lat, lon) : Infinity;
 }
 
-// photo for the dish; otherwise a general one for the category; otherwise any we have
+// photo for the dish, otherwise one for the category, otherwise none
 function dishFor(p, text) {
   if (typeof DISH_PHOTOS === "undefined") return;
-  const exact = DISH_PHOTOS.find(x => new RegExp(x.match).test(text));
-  if (exact) return exact;
+  // places sharing a dish get different pictures where there are several
+  const n = [...key(p)].reduce((sum, c) => sum + c.charCodeAt(0), 0);
+  const pick = list => list[n % list.length];
+  const exact = DISH_PHOTOS.filter(x => new RegExp(x.match).test(text));
+  if (exact.length) return pick(exact.filter(x => x.match === exact[0].match));
   const category = `${p.category}`.toLowerCase();
   const names = /cafe|bakery/.test(category) ? ["coffee", "chai"]
     : /dessert|sweet/.test(category) ? ["sweets", "ice-cream", "jalebi"]
     : /street|snack|fast/.test(category) ? ["samosa", "kachori", "vada-pav"]
     : ["thali", "mutton", "fish-thali"];
-  for (const n of names) {
-    const found = DISH_PHOTOS.find(x => x.photo === `dishes/${n}.jpg`);
-    if (found) return found;
-  }
-  return DISH_PHOTOS[0];
+  const general = DISH_PHOTOS.filter(x => names.some(d => new RegExp(`^dishes/${d}(-\\d)?\\.jpg$`).test(x.photo)));
+  return general.length ? pick(general) : undefined; // no unrelated filler
 }
 
 function card(p) {
