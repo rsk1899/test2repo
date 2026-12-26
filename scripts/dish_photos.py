@@ -18,14 +18,22 @@ DISHES = [
 AGENT = {"User-Agent": "Hungrito-photos (github.com/rsk1899)"}
 
 def get(url):
-    time.sleep(2)
-    with urllib.request.urlopen(urllib.request.Request(url, headers=AGENT), timeout=60) as res:
-        return res.read()
+    for attempt in range(5):
+        time.sleep(5)
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=AGENT), timeout=60) as res:
+                return res.read()
+        except OSError as err:
+            if attempt == 4 or getattr(err, "code", 0) == 404:
+                raise
+            print("retrying after", err)
+            time.sleep(30 * (attempt + 1))  # Wikimedia limits busy addresses
 
 def plain(t):
     return html.unescape(re.sub(r"<[^>]+>", "", t or "")).strip()
 
 def find(search):
+    hits = []
     data = json.loads(get("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({
         "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
         "gsrsearch": search + " filetype:bitmap", "gsrlimit": 20, "prop": "imageinfo",
@@ -36,26 +44,36 @@ def find(search):
         licence = meta.get("LicenseShortName", "")
         if (i["mime"] == "image/jpeg" and i["width"] >= i["height"] and i["width"] >= 900
                 and re.match(r"(CC0|CC BY(-SA)? |Public domain)", licence)):
-            return i, meta, licence
+            hits.append((i, meta, licence))
+            if len(hits) == 3:
+                break
+    return hits
 
 os.makedirs("dishes", exist_ok=True)
 result = []
 for name, pattern, search in DISHES:
     try:
-        hit = find(search)
-        if not hit:
-            print("NOT FOUND", name)
-            continue
-        info, meta, licence = hit
-        with open(f"dishes/{name}.jpg", "wb") as f:
-            f.write(get(info["thumburl"]))
-        result.append({"match": pattern, "photo": f"dishes/{name}.jpg",
-                       "credit": f'{meta.get("Artist") or "Unknown"}, {licence}',
-                       "link": info["descriptionurl"]})
-        print("OK", name, info["descriptionurl"])
+        hits = find(search)
     except OSError as err:
         print("ERROR", name, err)
+        continue
+    if not hits:
+        print("NOT FOUND", name)
+    for n, (info, meta, licence) in enumerate(hits, 1):
+        path = f"dishes/{name}-{n}.jpg"
+        try:
+            data = get(info["thumburl"])
+        except OSError as err:
+            print("ERROR", path, err)
+            continue
+        with open(path, "wb") as f:
+            f.write(data)
+        result.append({"match": pattern, "photo": path,
+                       "credit": f'{meta.get("Artist") or "Unknown"}, {licence}',
+                       "link": info["descriptionurl"]})
+        print("OK", path, info["descriptionurl"])
 
+print(f"{len(result)} photos downloaded")
 if result:
     with open("dishes.js", "w", encoding="utf-8") as f:
         f.write("const DISH_PHOTOS = " + json.dumps(result, ensure_ascii=False, indent=1) + ";\n")
