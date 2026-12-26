@@ -204,7 +204,8 @@ function locate(showPopup = true) {
     say(`Showing places in ${near.c}.`);
   }, err => {
     say(err.code === 1 ? "Location permission was denied. Search your city instead." : "Could not get your location.");
-    if (err.code === 1 && showPopup && !$("locAsk").open) {
+    if (err.code === 1 && showPopup && $("authBox")?.open) locTimer = setTimeout(locate, 60000);
+    else if (err.code === 1 && showPopup && !$("locAsk").open) {
       $("locAsk").returnValue = "";
       $("locAsk").showModal();
     }

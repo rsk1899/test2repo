@@ -8,7 +8,8 @@
   "backend": {
     "auth": {
       "appName": "Hungrito",
-      "emailAndPassword": { "enabled": true }
+      "emailAndPassword": { "enabled": true, "autoSignIn": false },
+      "plugins": { "emailOtp": { "enabled": true } }
     }
   },
   "env": { "preview": {}, "production": {} }
