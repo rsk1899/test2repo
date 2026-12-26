@@ -60,12 +60,26 @@ function start(backend) {
     say(message);
   }
 
+  // plain-English messages; anything not listed gets the general one
+  const OOPS = 'Something went wrong. Please try again.';
+  const FRIENDLY = {
+    INVALID_EMAIL_OR_PASSWORD: 'Wrong email or password.',
+    USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL: 'This email already has an account. Please sign in.',
+    PASSWORD_TOO_SHORT: 'Your password needs at least 8 characters.',
+    INVALID_EMAIL: 'Please check your email address.',
+    INVALID_TOKEN: 'This link has expired. Go back to sign in and use “Forgot password?” again.',
+    over_request_rate_limit: 'Too many tries. Please wait a minute.',
+  };
+  const friendly = error => error.status === 429 ? FRIENDLY.over_request_rate_limit
+    : error.status === 0 ? 'Can’t connect. Check your internet and try again.'
+    : FRIENDLY[error.code] || OOPS;
+
   // every auth call returns { data, error }
   async function call(promise) {
     const { data, error } = await promise;
     if (error) {
-      const err = new Error(error.status === 429 || error.code === 'over_request_rate_limit'
-        ? 'Too many tries. Please wait a minute.' : error.message || 'Something went wrong. Please try again.');
+      console.error(error); // full details for debugging
+      const err = new Error(friendly(error));
       err.code = error.code;
       throw err;
     }
@@ -141,7 +155,9 @@ function start(backend) {
       await task();
       if ($('authMsg').textContent === 'Please wait…') say('');
     } catch (err) {
-      say(err instanceof TypeError ? 'Something went wrong. Please try again.' : err.message);
+      console.error(err);
+      // our own messages are plain Errors; anything else is a crash or a network failure
+      say(err.constructor === Error ? err.message : OOPS);
     }
     $('authSubmit').disabled = false;
   }
