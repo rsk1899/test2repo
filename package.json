@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "python3 scripts/fetch_photos.py && rm -rf dist && mkdir dist && cp -r index.html places.js osm.js logo.png photos photos.js dist/ && printf 'export const url=\"%s\", key=\"%s\";\\n' \"$AMPLIFY_BACKEND_URL\" \"$AMPLIFY_BACKEND_PUBLISHABLE_KEY\" > auth-config.js && esbuild auth-src.js --bundle --minify --outfile=dist/auth.js"
+    "build": "python3 scripts/fetch_photos.py && rm -rf dist && mkdir dist && cp -r index.html places.js osm.js logo.png photos photos.js dishes.js dishes dist/ && printf 'export const url=\"%s\", key=\"%s\";\\n' \"$AMPLIFY_BACKEND_URL\" \"$AMPLIFY_BACKEND_PUBLISHABLE_KEY\" > auth-config.js && esbuild auth-src.js --bundle --minify --outfile=dist/auth.js"
   },
   "dependencies": {
     "@aws-amplifygen3/backend-client-js": "latest"
